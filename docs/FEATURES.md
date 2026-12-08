@@ -8,6 +8,8 @@ This document catalogs all implemented features in the 3D Western Dashboard. Use
 - [Authentication \& Identity](#authentication--identity)
 - [User Dashboard](#user-dashboard)
 - [Job Submission](#job-submission)
+- [File Drop-off](#file-drop-off)
+- [Admin — Drop-off Laptops](#admin--drop-off-laptops)
 - [Admin — Job Management](#admin--job-management)
 - [Admin — Invitation Management](#admin--invitation-management)
 - [Admin — IAM Management](#admin--iam-management)
@@ -133,6 +135,31 @@ Form fields: project title, STL file dropzone (`.stl` only), description (200-ch
 **Routes:** `/dashboard/jobs/cnc/new`, `/dashboard/jobs/laser-cutting/new`, `/dashboard/jobs/water-jet/new`
 
 - Placeholder forms — routes exist but forms are stubs; submission not yet wired to API
+
+---
+
+## File Drop-off
+
+**Route:** `/dashboard/drop-off` (sidebar "File drop-off", permission `dropoff:use`)  
+**Files:** `src/app/(protected)/dashboard/drop-off/`, `src/components/DropOff/DropOff.tsx`, `SendForm.tsx`, `DropoffList.tsx`, `src/api/client/dropoff.ts` (`dropoffApi`), `src/lib/dropoff.ts`
+
+Send a design file from a phone to a makerspace laptop (spec: `docs/specs/file-dropoff.md`).
+
+- Phone-first: one column, 44 px controls; file picker/dropzone, then Send
+- Checks the file name, size (50 MB) and type before uploading, with a plain message (the server stays the authority). The type is checked against the chosen laptop's `allowedExtensions` ("<name> can't open .stl files. It takes: ..."); the types it takes show under the file picker. The server's `DROPOFF_FILE_TYPE_NOT_ALLOWED_ON_LAPTOP` shows the same message
+- Laptop choice is hidden when exactly one laptop is active; with none, the page says drop-off is not available yet
+- A note under the picker follows the laptop's `online` flag, which means a student is signed in on it: "is in use, your file will appear on its desktop in a few seconds", or "Nobody is signed in on <name>, your file will appear when you sign in there (kept for 24 hours)"
+- Send runs `dropoffApi.create()` (file name, size, laptop), `uploadFile()` (PUT to the presigned URL, with a progress bar), `completeUpload()`; a failed upload cancels its half-made drop-off
+- "Your recent drop-offs" (latest 10): status in plain words, Cancel for Uploading / Waiting; the list re-checks every 2 s while anything is Uploading or Waiting; a Failed drop-off shows the server's reason (for example the laptop was signed out before the file arrived)
+
+## Admin — Drop-off Laptops
+
+**Route:** `/admin/drop-off` (admin sidebar "Drop-off Laptops", permission `dropoff:admin`)  
+**Files:** `src/app/(protected)/admin/drop-off/`, `src/components/DropOff/DropOffAdmin.tsx`, `DropoffLaptops.tsx`, `AdminDropoffs.tsx`, `dropoffAdminApi`
+
+- Laptops table (cards on phones): name, "In use" / "Not in use" (in use while a student is signed in on it), last seen, and the file types it takes (short, full list on hover)
+- Add laptop (name, optional "File types this laptop can open": comma-separated, lower-cased, empty = default list) and Rotate token both end in the show-once token dialog (`AccessAdmin/SecretDialog`: only "I have saved it" closes it); Edit (name and file types, `PATCH`, only the changed fields; clearing the types sends an empty list = back to the default); Remove asks first
+- Recent drop-offs of all members (file, member, laptop, status, time), 20 per page
 
 ---
 

@@ -12,7 +12,7 @@ export default function DashboardHeader({ user }: { user: User }) {
 
         <Avatar>
           <AvatarFallback aria-label={`${user.firstName} ${user.lastName}`}>
-            {user.lastName[0] + user.firstName[0]}
+            {user.firstName[0] + user.lastName[0]}
           </AvatarFallback>
         </Avatar>
       </div>

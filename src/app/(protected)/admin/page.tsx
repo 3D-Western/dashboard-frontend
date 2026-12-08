@@ -1,7 +1,7 @@
 import { PageContainer } from '@/components/PageContainer';
 import type { Metadata } from 'next';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { ClipboardCheck, DoorOpen, PenSquare, Printer, Users } from 'lucide-react';
+import { ClipboardCheck, DoorOpen, Laptop, PenSquare, Printer, Users } from 'lucide-react';
 import Link from 'next/link';
 import PageTitle from '@/components/PageTitle';
 import { Routes } from '@/lib/routes';
@@ -119,6 +119,25 @@ export default async function AdminDashboardPage() {
                 <p className="text-sm text-muted-foreground">
                   See who is checked in and which machines are running, register gatekeepers and
                   devices, and unlink lost cards.
+                </p>
+              </CardContent>
+            </Card>
+          </Link>
+        )}
+        {user && hasPermission(user, PERMISSIONS.DROPOFF_ADMIN) && (
+          <Link href={Routes.adminDropOff}>
+            <Card className="cursor-pointer transition-colors hover:bg-accent">
+              <CardHeader>
+                <div className="flex items-center gap-2">
+                  <Laptop className="h-5 w-5 text-muted-foreground" />
+                  <CardTitle>Drop-off Laptops</CardTitle>
+                </div>
+                <CardDescription>Laptops that receive files from members</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <p className="text-sm text-muted-foreground">
+                  Add a laptop and get its token, rotate or remove it, and see what members have
+                  sent.
                 </p>
               </CardContent>
             </Card>

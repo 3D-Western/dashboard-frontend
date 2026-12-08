@@ -26,6 +26,8 @@ import {
   Settings,
   PenSquare,
   DoorOpen,
+  FileUp,
+  Laptop,
   type LucideIcon,
 } from 'lucide-react';
 import Link from 'next/link';
@@ -70,6 +72,12 @@ const navigationItems: NavItem[] = [
     url: Routes.printing,
     icon: FileText,
     permission: PERMISSIONS.PRINTING_USE,
+  },
+  {
+    title: 'File drop-off',
+    url: Routes.dropOff,
+    icon: FileUp,
+    permission: PERMISSIONS.DROPOFF_USE,
   },
 ];
 
@@ -123,6 +131,12 @@ const adminNavigationItems: AdminNavItem[] = [
     url: AccessAdminRoutes.home,
     icon: DoorOpen,
     permission: PERMISSIONS.ACCESS_ADMIN,
+  },
+  {
+    title: 'Drop-off Laptops',
+    url: Routes.adminDropOff,
+    icon: Laptop,
+    permission: PERMISSIONS.DROPOFF_ADMIN,
   },
 ];
 
@@ -207,7 +221,7 @@ export function AppSidebar({ user }: AppSidebarProps) {
           <div className="flex min-w-0 flex-1 items-center gap-3">
             <Avatar className="h-8 w-8">
               <AvatarFallback aria-label={`${user.firstName} ${user.lastName}`}>
-                {user.lastName[0] + user.firstName[0]}
+                {user.firstName[0] + user.lastName[0]}
               </AvatarFallback>
             </Avatar>
             <div className="flex min-w-0 flex-1 flex-col">
