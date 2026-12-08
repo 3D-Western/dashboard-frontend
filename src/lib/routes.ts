@@ -5,6 +5,8 @@ export const Routes = {
   mfa: '/mfa',
   dashboardUserSettings: '/dashboard/settings',
   bookings: '/dashboard/bookings',
+  /** Upload a PDF to print on the club's paper printer (docs/specs/paper-printing.md). */
+  printing: '/dashboard/printing',
   forgotPassword: '/forgot-password',
   resetPassword: '/reset-password',
   checkEmail: '/check-email',

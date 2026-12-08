@@ -122,7 +122,7 @@ describe('JobInfo and JobDetailHeader on phones', () => {
     expect(screen.getByRole('button', { name: 'More actions for Robot Arm Gear' })).toHaveClass(
       'size-11',
     );
-    expect(screen.getByRole('link', { name: /my jobs/i })).toHaveClass('min-h-11');
+    expect(screen.getByRole('link', { name: /3d printing/i })).toHaveClass('min-h-11');
   });
 
   it('leaves out the Created row and date when the job has no date, instead of showing blanks', () => {

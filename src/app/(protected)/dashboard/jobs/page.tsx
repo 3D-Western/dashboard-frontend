@@ -15,7 +15,7 @@ import { JOB_STAGES, JOB_STATUS_FILTER_OPTIONS } from './lib/job-stages';
 import { JOBS_VIEW_COOKIE, parseJobsView } from './lib/jobs-view';
 
 export const metadata: Metadata = {
-  title: 'My Jobs',
+  title: '3D printing',
   description: 'Create 3D print jobs and follow each one from submission to pickup',
 };
 
@@ -48,7 +48,7 @@ export default async function MyJobsPage({ searchParams }: MyJobsPageProps) {
     <div className="mx-auto w-full max-w-5xl space-y-6 p-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:justify-between fine:items-start">
         <div>
-          <h1 className="text-3xl font-bold">My Jobs</h1>
+          <h1 className="text-3xl font-bold">3D printing</h1>
           <p className="mt-2 text-muted-foreground">
             Create 3D print jobs and follow each one from submission to pickup.
           </p>

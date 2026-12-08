@@ -40,6 +40,8 @@ export const PERMISSIONS = {
   AUDIT_READ: 'audit:read',
   TRAINING_SIGNOFF: 'training:signoff',
   ACCESS_ADMIN: 'access:admin',
+  PRINTING_USE: 'printing:use',
+  PRINTING_ADMIN: 'printing:admin',
 } as const;
 
 export type PermissionKey = (typeof PERMISSIONS)[keyof typeof PERMISSIONS];
@@ -253,6 +255,18 @@ export const PERMISSION_CATALOG: PermissionDefinition[] = [
     action: 'admin',
     description: 'Manage the access gatekeepers, card readers, plugs and card links',
     isDangerous: true,
+  },
+  {
+    key: PERMISSIONS.PRINTING_USE,
+    resource: 'printing',
+    action: 'use',
+    description: 'Upload PDFs to print on the club printer and manage your own print jobs',
+  },
+  {
+    key: PERMISSIONS.PRINTING_ADMIN,
+    resource: 'printing',
+    action: 'admin',
+    description: "See and manage every member's print jobs",
   },
 
   {

@@ -24,7 +24,7 @@ export function JobDetailHeader({ job }: { job: JobDetail }) {
         className="inline-flex min-h-11 items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground fine:min-h-0"
       >
         <ArrowLeft className="size-4" aria-hidden="true" />
-        My Jobs
+        3D printing
       </Link>
 
       <div className="mt-4 flex items-start justify-between gap-4">

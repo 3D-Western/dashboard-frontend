@@ -16,8 +16,9 @@ import {
 
 const pageTitles: Record<string, string> = {
   [Routes.dashboard]: 'Dashboard',
-  [Routes.jobs.home]: 'My Jobs',
+  [Routes.jobs.home]: '3D printing',
   [Routes.training.home]: 'Training',
+  [Routes.printing]: 'Paper printing',
   [Routes.jobs.newJob]: 'Create New Job',
   [Routes.jobs.newPrintJob]: 'Create 3D Print Job',
   [Routes.jobs.newCncJob]: 'Create CNC Machining Job',
