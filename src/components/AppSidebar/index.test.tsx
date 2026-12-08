@@ -32,6 +32,13 @@ function renderSidebar(user: User, pathname = '/admin') {
 
 describe('AppSidebar', () => {
   describe('navigation items visible to all users', () => {
+    it('shows the initials first name first in the user icon', () => {
+      const user = createMockUser({ firstName: 'Troy', lastName: 'Leishman' });
+      renderSidebar(user);
+
+      expect(screen.getByLabelText('Troy Leishman')).toHaveTextContent('TL');
+    });
+
     it('shows the Dashboard link', () => {
       const user = createMockUser();
       renderSidebar(user);
@@ -91,6 +98,38 @@ describe('AppSidebar', () => {
       renderSidebar(user);
 
       expect(screen.queryByRole('link', { name: /equipment booking/i })).not.toBeInTheDocument();
+    });
+  });
+
+  describe('file drop-off', () => {
+    it('shows File drop-off to users with dropoff:use', () => {
+      renderSidebar(createMockUser({ permissions: [perm(PERMISSIONS.DROPOFF_USE)] }), '/dashboard');
+
+      expect(screen.getByRole('link', { name: /^file drop-off$/i })).toHaveAttribute(
+        'href',
+        '/dashboard/drop-off',
+      );
+    });
+
+    it('hides File drop-off from users without dropoff:use', () => {
+      renderSidebar(createMockUser(), '/dashboard');
+
+      expect(screen.queryByRole('link', { name: /file drop-off/i })).not.toBeInTheDocument();
+    });
+
+    it('shows Drop-off Laptops in the admin section only with dropoff:admin', () => {
+      const { unmount } = renderSidebar(
+        createMockAdmin({ permissions: [perm(PERMISSIONS.DROPOFF_ADMIN)] }),
+      );
+
+      expect(screen.getByRole('link', { name: /drop-off laptops/i })).toHaveAttribute(
+        'href',
+        '/admin/drop-off',
+      );
+      unmount();
+
+      renderSidebar(createMockAdmin({ permissions: [perm(PERMISSIONS.ACCESS_ADMIN)] }));
+      expect(screen.queryByRole('link', { name: /drop-off laptops/i })).not.toBeInTheDocument();
     });
   });
 

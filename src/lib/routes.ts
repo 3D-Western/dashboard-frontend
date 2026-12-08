@@ -7,6 +7,7 @@ export const Routes = {
   bookings: '/dashboard/bookings',
   /** Upload a PDF to print on the club's paper printer (docs/specs/paper-printing.md). */
   printing: '/dashboard/printing',
+  dropOff: '/dashboard/drop-off',
   forgotPassword: '/forgot-password',
   resetPassword: '/reset-password',
   checkEmail: '/check-email',
@@ -23,6 +24,7 @@ export const Routes = {
   adminBookingRequests: '/admin/requests',
   adminEquipmentManagement: '/admin/equipment',
   adminSignoffs: '/admin/signoffs',
+  adminDropOff: '/admin/drop-off',
   adminSignoff: (signoffId: number) => `/admin/signoffs/${signoffId}`,
 
   training: {

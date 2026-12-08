@@ -26,6 +26,19 @@ export const endpoints = {
     retryUpload: (jobId: string) => `/api/v1/jobs/${jobId}/retry-upload`,
     reorder: (jobId: string) => `/api/v1/jobs/${jobId}/reorder`,
   },
+  dropoffs: {
+    laptops: '/api/v1/dropoffs/laptops',
+    list: '/api/v1/dropoffs',
+    create: '/api/v1/dropoffs',
+    completeUpload: (id: string | number) => `/api/v1/dropoffs/${id}/complete-upload`,
+    cancel: (id: string | number) => `/api/v1/dropoffs/${id}/cancel`,
+  },
+  adminDropoff: {
+    laptops: '/api/v1/admin/dropoff/laptops',
+    laptop: (id: string | number) => `/api/v1/admin/dropoff/laptops/${id}`,
+    rotateToken: (id: string | number) => `/api/v1/admin/dropoff/laptops/${id}/rotate-token`,
+    dropoffs: '/api/v1/admin/dropoff/dropoffs',
+  },
   files: {
     list: '/api/v1/files',
     byId: (fileId: string) => `/api/v1/files/${fileId}`,

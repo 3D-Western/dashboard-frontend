@@ -42,6 +42,8 @@ export const PERMISSIONS = {
   ACCESS_ADMIN: 'access:admin',
   PRINTING_USE: 'printing:use',
   PRINTING_ADMIN: 'printing:admin',
+  DROPOFF_USE: 'dropoff:use',
+  DROPOFF_ADMIN: 'dropoff:admin',
 } as const;
 
 export type PermissionKey = (typeof PERMISSIONS)[keyof typeof PERMISSIONS];
@@ -268,6 +270,19 @@ export const PERMISSION_CATALOG: PermissionDefinition[] = [
     action: 'admin',
     description: "See and manage every member's print jobs",
   },
+  {
+    key: PERMISSIONS.DROPOFF_USE,
+    resource: 'dropoff',
+    action: 'use',
+    description: 'Send a file to a makerspace laptop',
+  },
+  {
+    key: PERMISSIONS.DROPOFF_ADMIN,
+    resource: 'dropoff',
+    action: 'admin',
+    description: 'Manage the drop-off laptops and their tokens, and see every drop-off',
+    isDangerous: true,
+  },
 
   {
     key: PERMISSIONS.BOOKINGS_LIST,
@@ -335,4 +350,6 @@ export const ADMIN_SECTION_PERMISSIONS: PermissionKey[] = [
   PERMISSIONS.TRAINING_SIGNOFF,
   // The access system (gatekeepers, devices, live view, card links)
   PERMISSIONS.ACCESS_ADMIN,
+  // The file drop-off laptops
+  PERMISSIONS.DROPOFF_ADMIN,
 ];
