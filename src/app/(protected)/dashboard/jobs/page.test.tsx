@@ -42,7 +42,7 @@ describe('My Jobs: add the app to the home screen', () => {
   it('does not offer it on an ordinary visit', async () => {
     await renderPage();
 
-    expect(screen.getByRole('heading', { name: 'My Jobs' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: '3D printing' })).toBeInTheDocument();
     expect(screen.queryByRole('region')).not.toBeInTheDocument();
   });
 });

@@ -21,11 +21,11 @@ describe('PageHeader', () => {
     expect(screen.getByText('Dashboard')).toBeInTheDocument();
   });
 
-  it('renders My Jobs title for jobs route', () => {
+  it('renders 3D printing title for jobs route', () => {
     mockUsePathname.mockReturnValue(Routes.jobs.home);
     render(<PageHeader />);
 
-    expect(screen.getByText('My Jobs')).toBeInTheDocument();
+    expect(screen.getByText('3D printing')).toBeInTheDocument();
   });
 
   it('renders Settings title for settings route', () => {
@@ -172,7 +172,7 @@ describe('PageHeader', () => {
 
     mockUsePathname.mockReturnValue(Routes.jobs.home);
     rerender(<PageHeader />);
-    expect(screen.getByText('My Jobs')).toBeInTheDocument();
+    expect(screen.getByText('3D printing')).toBeInTheDocument();
   });
 
   it('handles empty pathname', () => {

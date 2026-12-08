@@ -47,6 +47,24 @@ describe('AppSidebar', () => {
       expect(screen.queryByRole('link', { name: /my jobs/i })).not.toBeInTheDocument();
     });
 
+    it('shows a Paper printing link to members who may print', () => {
+      renderSidebar(
+        createMockUser({ permissions: [perm(PERMISSIONS.PRINTING_USE)] }),
+        '/dashboard',
+      );
+
+      expect(screen.getByRole('link', { name: /^paper printing$/i })).toHaveAttribute(
+        'href',
+        '/dashboard/printing',
+      );
+    });
+
+    it('hides the Paper printing link without printing:use', () => {
+      renderSidebar(createMockUser(), '/dashboard');
+
+      expect(screen.queryByRole('link', { name: /^paper printing$/i })).not.toBeInTheDocument();
+    });
+
     it('shows a Training link to the training page', () => {
       const user = createMockUser();
       renderSidebar(user);

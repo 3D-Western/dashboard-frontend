@@ -8,6 +8,7 @@ import { DashboardSection } from './components/DashboardSection';
 // TEMP: print jobs aren't supported at launch — see docs/LAUNCH_SCOPE.md.
 // import { QuickActions } from './components/QuickActions';
 import { TrainingSummary } from './components/TrainingSummary';
+import { PrintingSummary } from './components/PrintingSummary';
 import { OrientationInstallPrompt } from '@/components/InstallPrompt/OrientationInstallPrompt';
 import { OrientationPrompt } from '@/components/Training/OrientationPrompt';
 import { TrainingsProvider } from '@/providers/trainings-provider';
@@ -54,7 +55,7 @@ export default async function DashboardPage({
             grid item from growing past the page. */}
         <div className="grid items-start gap-6 xl:grid-cols-3">
           <div className="min-w-0 space-y-6 xl:col-span-2">
-            <DashboardSection id="prints" title="Your prints">
+            <DashboardSection id="prints" title="3D printing">
               <DashboardStats />
             </DashboardSection>
             {/* TEMP: print jobs aren't supported at launch — see docs/LAUNCH_SCOPE.md.
@@ -63,7 +64,10 @@ export default async function DashboardPage({
             </DashboardSection>
             */}
           </div>
-          <TrainingSummary className="min-w-0" />
+          <div className="min-w-0 space-y-6">
+            <TrainingSummary />
+            <PrintingSummary />
+          </div>
         </div>
       </TrainingsProvider>
     </PageContainer>

@@ -18,6 +18,7 @@ import { User, hasPermission } from '@/types/user';
 import { PERMISSIONS } from '@/constants/permissions';
 import {
   ClipboardCheck,
+  FileText,
   GraduationCap,
   LayoutDashboard,
   // Printer, // TEMP: re-add with the My Jobs nav entry below
@@ -37,7 +38,15 @@ import { AccessAdminRoutes } from '@/lib/access-admin-routes';
 // Bookings / Booking Requests / Equipment Management) are intentionally left out of this list
 // for the initial launch — see docs/LAUNCH_SCOPE.md for what's held back and how to bring each
 // one back.
-const navigationItems = [
+interface NavItem {
+  title: string;
+  url: string;
+  icon: LucideIcon;
+  /** Shown only to people who hold this permission. */
+  permission?: string;
+}
+
+const navigationItems: NavItem[] = [
   {
     title: 'Dashboard',
     url: Routes.dashboard,
@@ -46,7 +55,7 @@ const navigationItems = [
   // TEMP: print jobs aren't supported at launch — see docs/LAUNCH_SCOPE.md.
   // "My Jobs" also covers the old Print History and New Job pages (merged in the jobs redesign)
   // {
-  //   title: 'My Jobs',
+  //   title: '3D printing',
   //   url: Routes.jobs.home,
   //   icon: Printer,
   // },
@@ -54,6 +63,13 @@ const navigationItems = [
     title: 'Training',
     url: Routes.training.home,
     icon: GraduationCap,
+  },
+  // Paper printing on the club printer
+  {
+    title: 'Paper printing',
+    url: Routes.printing,
+    icon: FileText,
+    permission: PERMISSIONS.PRINTING_USE,
   },
 ];
 
@@ -120,6 +136,9 @@ interface AppSidebarProps {
 
 export function AppSidebar({ user }: AppSidebarProps) {
   const pathname = usePathname();
+  const visibleNavItems = navigationItems.filter(
+    (item) => item.permission === undefined || hasPermission(user, item.permission),
+  );
   const visibleAdminItems = adminNavigationItems.filter(
     (item) =>
       hasPermission(user, item.permission) ||
@@ -140,7 +159,7 @@ export function AppSidebar({ user }: AppSidebarProps) {
         <SidebarGroup>
           <SidebarGroupContent>
             <SidebarMenu>
-              {navigationItems.map((item) => (
+              {visibleNavItems.map((item) => (
                 <SidebarMenuItem key={item.title}>
                   <SidebarMenuButton
                     asChild
