@@ -11,12 +11,18 @@ import {
 const preset = (id: string) => presetById(id);
 
 describe('print presets', () => {
-  it('lists three presets in order, two-sided first as the default', () => {
-    expect(PRINT_PRESETS.map((p) => p.label)).toEqual(['Two-sided', 'One-sided', 'Sticker sheet']);
+  it('lists four presets in order, two-sided first as the default', () => {
+    expect(PRINT_PRESETS.map((p) => p.label)).toEqual([
+      'Two-sided',
+      'One-sided',
+      'Sticker sheet',
+      'Cardstock',
+    ]);
     expect(PRINT_PRESETS.map((p) => p.summary)).toEqual([
       'Black and white, plain paper',
       'Black and white, plain paper',
       'Colour, one-sided, labels, actual size',
+      'Colour, one-sided, cardstock',
     ]);
     expect(DEFAULT_PRESET_ID).toBe('two-sided');
     expect(PRINT_PRESETS[0].id).toBe(DEFAULT_PRESET_ID);
@@ -56,12 +62,12 @@ describe('print presets', () => {
     }
   });
 
-  it('warns about sticker paper on the sticker sheet only', () => {
+  it('warns about sticker paper on the sticker sheet and about loading on cardstock', () => {
     expect(preset('stickers').note).toBe(
       'Load laser-safe sticker paper only. Inkjet sticker paper can melt in this printer.',
     );
     expect(LABELS_NOTE).toBe(preset('stickers').note);
-    expect(PRINT_PRESETS.filter((p) => p.note).map((p) => p.id)).toEqual(['stickers']);
+    expect(PRINT_PRESETS.filter((p) => p.note).map((p) => p.id)).toEqual(['stickers', 'cardstock']);
   });
 
   it('falls back to the first preset for an unknown id', () => {

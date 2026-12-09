@@ -85,6 +85,13 @@ export const PRINT_PRESETS: readonly PrintPreset[] = [
       scaling: 'ACTUAL',
     },
   },
+  {
+    id: 'cardstock',
+    label: 'Cardstock',
+    summary: 'Colour, one-sided, cardstock',
+    note: 'Load laser-safe cardstock yourself before you print. For very thick card, choose Thick cardstock under More options.',
+    options: { ...BASE, colour: 'COLOUR', sides: 'ONE_SIDED', paperType: 'CARDSTOCK' },
+  },
 ];
 
 export const DEFAULT_PRESET_ID = 'two-sided';
