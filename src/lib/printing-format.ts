@@ -26,11 +26,39 @@ export const COLOUR_LABELS: Record<PrintColour, string> = {
   COLOUR: 'Colour',
 };
 
+/** In the order the form lists them: everyday paper first, then thicker stock, then the special ones. */
 export const PAPER_LABELS: Record<PaperType, string> = {
   PLAIN: 'Plain paper',
-  LABELS: 'Labels',
+  LIGHT: 'Light paper',
   HEAVY: 'Heavy paper',
+  CARDSTOCK: 'Cardstock',
+  THICK_CARDSTOCK: 'Thick cardstock (about 200 g/m²)',
+  GLOSSY: 'Glossy paper',
+  GLOSSY_CARDSTOCK: 'Glossy cardstock',
+  LABELS: 'Labels',
+  ENVELOPE: 'Envelope',
+  TRANSPARENCY: 'Transparency',
+  COLOURED: 'Coloured paper',
+  RECYCLED: 'Recycled paper',
+  PREPRINTED: 'Pre-printed or letterhead',
+  PREPUNCHED: 'Hole-punched paper',
 };
+
+/** Stock that cannot go through the printer's two-sided unit. The server stores these jobs one-sided too. */
+export const ONE_SIDED_ONLY_PAPER: ReadonlySet<PaperType> = new Set<PaperType>([
+  'LABELS',
+  'CARDSTOCK',
+  'THICK_CARDSTOCK',
+  'GLOSSY_CARDSTOCK',
+  'ENVELOPE',
+  'TRANSPARENCY',
+]);
+
+/** Shown for every paper type except plain. */
+export const LOAD_STOCK_NOTE =
+  'Only plain paper is kept in the printer. Load this paper yourself before you print, and use paper made for laser printers.';
+
+export const ONE_SIDED_ONLY_NOTE = 'This paper prints on one side only.';
 
 export const PAPER_SIZE_LABELS: Record<PaperSize, string> = {
   LETTER: 'Letter (8.5 × 11 in)',
@@ -38,7 +66,15 @@ export const PAPER_SIZE_LABELS: Record<PaperSize, string> = {
   A4: 'A4 (210 × 297 mm)',
   HALF_LETTER: 'Half letter (5.5 × 8.5 in)',
   PHOTO_4X6: '4 × 6 in',
+  A5: 'A5 (148 × 210 mm)',
+  A6: 'A6 (105 × 148 mm)',
+  B5: 'B5 (182 × 257 mm)',
+  EXECUTIVE: 'Executive (7.25 × 10.5 in)',
+  INDEX_5X8: '5 × 8 in',
   ENVELOPE_10: '#10 envelope (4.125 × 9.5 in)',
+  ENVELOPE_MONARCH: 'Monarch envelope (3.875 × 7.5 in)',
+  ENVELOPE_DL: 'DL envelope (110 × 220 mm)',
+  ENVELOPE_C5: 'C5 envelope (162 × 229 mm)',
 };
 
 /** Short names for the job list and the "More options" summary. */
@@ -49,6 +85,14 @@ export const PAPER_SIZE_SHORT_LABELS: Record<PaperSize, string> = {
   HALF_LETTER: 'Half letter',
   PHOTO_4X6: '4 × 6 in',
   ENVELOPE_10: '#10 envelope',
+  A5: 'A5',
+  A6: 'A6',
+  B5: 'B5',
+  EXECUTIVE: 'Executive',
+  INDEX_5X8: '5 × 8 in',
+  ENVELOPE_MONARCH: 'Monarch envelope',
+  ENVELOPE_DL: 'DL envelope',
+  ENVELOPE_C5: 'C5 envelope',
 };
 
 /** Width and height of each paper size in inches, portrait (the shape of the preview sheet). */
@@ -59,6 +103,14 @@ export const PAPER_SIZE_INCHES: Record<PaperSize, readonly [number, number]> = {
   HALF_LETTER: [5.5, 8.5],
   PHOTO_4X6: [4, 6],
   ENVELOPE_10: [4.125, 9.5],
+  A5: [5.83, 8.27],
+  A6: [4.13, 5.83],
+  B5: [7.17, 10.12],
+  EXECUTIVE: [7.25, 10.5],
+  INDEX_5X8: [5, 8],
+  ENVELOPE_MONARCH: [3.875, 7.5],
+  ENVELOPE_DL: [4.33, 8.66],
+  ENVELOPE_C5: [6.38, 9.02],
 };
 
 /** The printer is kept stocked with Letter paper only; any other size is loaded by the member. */

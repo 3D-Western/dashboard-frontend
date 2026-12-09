@@ -304,7 +304,7 @@ describe('PrintUploadForm', () => {
       await user.click(screen.getByRole('radio', { name: '4 pages on one sheet' }));
       await user.click(screen.getByRole('radio', { name: 'Actual size' }));
       await user.click(screen.getByRole('radio', { name: /^Draft/ }));
-      await user.click(screen.getByRole('radio', { name: 'Labels' }));
+      await user.click(screen.getByRole('radio', { name: 'Heavy paper' }));
       await user.click(screen.getByRole('button', { name: /upload and hold/i }));
 
       await waitFor(() => expect(api.create).toHaveBeenCalled());
@@ -312,7 +312,7 @@ describe('PrintUploadForm', () => {
         copies: 1,
         sides: 'TWO_SIDED_SHORT_EDGE',
         colour: 'BLACK_WHITE',
-        paperType: 'LABELS',
+        paperType: 'HEAVY',
         paperSize: 'LEGAL',
         tray: 'TRAY_2',
         orientation: 'LANDSCAPE',
@@ -426,6 +426,39 @@ describe('PrintUploadForm', () => {
     });
   });
 
+  describe('paper types', () => {
+    it('sends cardstock one-sided, locks the sides and says to load the paper', async () => {
+      const user = userEvent.setup();
+      render(<PrintUploadForm onUploaded={vi.fn()} />);
+
+      await user.upload(screen.getByLabelText(/file to print/i), pdf());
+      await user.click(screen.getByRole('button', { name: /more options/i }));
+      await user.click(screen.getByRole('radio', { name: 'Cardstock' }));
+
+      expect(screen.getByRole('radio', { name: 'One-sided' })).toBeChecked();
+      expect(screen.getByRole('radio', { name: 'Two-sided' })).toBeDisabled();
+      expect(screen.getByText(/Load this paper yourself before you print/)).toBeInTheDocument();
+
+      await user.click(screen.getByRole('button', { name: /upload and hold/i }));
+      await waitFor(() =>
+        expect(api.create).toHaveBeenCalledWith(
+          expect.objectContaining({ paperType: 'CARDSTOCK', sides: 'ONE_SIDED' }),
+        ),
+      );
+    });
+
+    it('leaves the sides free for paper that can print two-sided', async () => {
+      const user = userEvent.setup();
+      render(<PrintUploadForm onUploaded={vi.fn()} />);
+
+      await user.click(screen.getByRole('button', { name: /more options/i }));
+      await user.click(screen.getByRole('radio', { name: 'Glossy paper' }));
+
+      expect(screen.getByRole('radio', { name: 'Two-sided' })).toBeChecked();
+      expect(screen.getByRole('radio', { name: 'One-sided' })).toBeEnabled();
+    });
+  });
+
   describe('presets', () => {
     const preset = (name: string) =>
       within(screen.getByRole('radiogroup', { name: 'What are you printing?' })).getByRole(
@@ -435,7 +468,7 @@ describe('PrintUploadForm', () => {
         },
       );
 
-    it('offers three presets at the top, with Two-sided picked', () => {
+    it('offers four presets at the top, with Two-sided picked', () => {
       render(<PrintUploadForm onUploaded={vi.fn()} />);
 
       const group = screen.getByRole('radiogroup', { name: 'What are you printing?' });
@@ -446,6 +479,7 @@ describe('PrintUploadForm', () => {
         'print-preset-two-sided',
         'print-preset-one-sided',
         'print-preset-stickers',
+        'print-preset-cardstock',
       ]);
       expect(preset('Two-sided')).toBeChecked();
       expect(screen.queryByRole('radio', { name: /^Custom/ })).not.toBeInTheDocument();
@@ -629,7 +663,15 @@ describe('PrintUploadForm', () => {
         'A4 (210 × 297 mm)',
         'Half letter (5.5 × 8.5 in)',
         '4 × 6 in',
+        'A5 (148 × 210 mm)',
+        'A6 (105 × 148 mm)',
+        'B5 (182 × 257 mm)',
+        'Executive (7.25 × 10.5 in)',
+        '5 × 8 in',
         '#10 envelope (4.125 × 9.5 in)',
+        'Monarch envelope (3.875 × 7.5 in)',
+        'DL envelope (110 × 220 mm)',
+        'C5 envelope (162 × 229 mm)',
       ]);
       expect(screen.queryByText(/load this size yourself/i)).not.toBeInTheDocument();
 

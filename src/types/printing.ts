@@ -5,8 +5,37 @@
 /** TWO_SIDED turns the page on its long edge (like a book), TWO_SIDED_SHORT_EDGE on its short edge (like a notepad). */
 export type PrintSides = 'ONE_SIDED' | 'TWO_SIDED' | 'TWO_SIDED_SHORT_EDGE';
 export type PrintColour = 'COLOUR' | 'BLACK_WHITE';
-export type PaperType = 'PLAIN' | 'LABELS' | 'HEAVY';
-export type PaperSize = 'LETTER' | 'LEGAL' | 'A4' | 'HALF_LETTER' | 'PHOTO_4X6' | 'ENVELOPE_10';
+/** Only plain paper is kept in the printer; the member loads any other stock (it must be made for laser printers). */
+export type PaperType =
+  | 'PLAIN'
+  | 'LABELS'
+  | 'HEAVY'
+  | 'LIGHT'
+  | 'CARDSTOCK'
+  | 'THICK_CARDSTOCK'
+  | 'GLOSSY'
+  | 'GLOSSY_CARDSTOCK'
+  | 'ENVELOPE'
+  | 'TRANSPARENCY'
+  | 'COLOURED'
+  | 'RECYCLED'
+  | 'PREPRINTED'
+  | 'PREPUNCHED';
+export type PaperSize =
+  | 'LETTER'
+  | 'LEGAL'
+  | 'A4'
+  | 'HALF_LETTER'
+  | 'PHOTO_4X6'
+  | 'ENVELOPE_10'
+  | 'A5'
+  | 'A6'
+  | 'B5'
+  | 'EXECUTIVE'
+  | 'INDEX_5X8'
+  | 'ENVELOPE_MONARCH'
+  | 'ENVELOPE_DL'
+  | 'ENVELOPE_C5';
 export type PaperTray = 'AUTO' | 'TRAY_1' | 'TRAY_2';
 export type PrintOrientation = 'AUTO' | 'PORTRAIT' | 'LANDSCAPE';
 export type PagesPerSheet = 1 | 2 | 4;

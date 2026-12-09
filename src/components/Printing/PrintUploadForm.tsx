@@ -18,6 +18,9 @@ import {
   MAX_PAGE_RANGES_LENGTH,
   OFFICE_CONVERSION_NOTE,
   ORIENTATION_LABELS,
+  LOAD_STOCK_NOTE,
+  ONE_SIDED_ONLY_NOTE,
+  ONE_SIDED_ONLY_PAPER,
   PAGES_PER_SHEET_LABELS,
   PAPER_LABELS,
   PAPER_SIZE_LABELS,
@@ -41,7 +44,7 @@ import {
   presetById,
   type PrintOptionValues,
 } from '@/lib/printing-presets';
-import type { PagesPerSheet } from '@/types/printing';
+import type { PagesPerSheet, PaperType } from '@/types/printing';
 import { PrintPreview } from './PrintPreview';
 
 interface PrintUploadFormProps {
@@ -123,6 +126,14 @@ export function PrintUploadForm({ onUploaded, autoRelease = false }: PrintUpload
   } = options;
   const setOption = <K extends keyof PrintOptionValues>(key: K, value: PrintOptionValues[K]) =>
     setOptions((current) => ({ ...current, [key]: value }));
+  // Cardstock, labels, envelopes and the like cannot be turned over inside the printer: choosing one also sets one-sided
+  const oneSidedOnly = ONE_SIDED_ONLY_PAPER.has(paperType);
+  const setPaperType = (value: PaperType) =>
+    setOptions((current) => ({
+      ...current,
+      paperType: value,
+      sides: ONE_SIDED_ONLY_PAPER.has(value) ? 'ONE_SIDED' : current.sides,
+    }));
   // Every preset is compared with every option, so a form that was changed by hand and now equals another preset shows that preset
   const matching = PRINT_PRESETS.find((preset) => matchesPreset(options, preset));
   const custom = matching === undefined;
@@ -319,8 +330,13 @@ export function PrintUploadForm({ onUploaded, autoRelease = false }: PrintUpload
         value={sides}
         onChange={(v) => setOption('sides', v)}
         options={SIDES_LABELS}
-        disabled={submitting}
+        disabled={submitting || oneSidedOnly}
       />
+      {oneSidedOnly && (
+        <p className="-mt-3 text-sm text-muted-foreground">
+          {PAPER_LABELS[paperType]}: {ONE_SIDED_ONLY_NOTE.toLowerCase()}
+        </p>
+      )}
 
       <div className="space-y-2">
         <Label htmlFor="print-copies">Copies</Label>
@@ -434,13 +450,22 @@ export function PrintUploadForm({ onUploaded, autoRelease = false }: PrintUpload
             options={TRAY_LABELS}
             disabled={submitting}
           />
-          <Choice
-            legend="Paper type"
-            value={paperType}
-            onChange={(v) => setOption('paperType', v)}
-            options={PAPER_LABELS}
-            disabled={submitting}
-          />
+          <div className="space-y-2">
+            <Choice
+              legend="Paper type"
+              value={paperType}
+              onChange={setPaperType}
+              options={PAPER_LABELS}
+              columns="grid-cols-1 sm:grid-cols-2"
+              disabled={submitting}
+            />
+            {paperType !== 'PLAIN' && (
+              <p className="text-sm text-muted-foreground">
+                {LOAD_STOCK_NOTE}
+                {oneSidedOnly ? ` ${ONE_SIDED_ONLY_NOTE}` : ''}
+              </p>
+            )}
+          </div>
           <Choice
             legend="Orientation"
             value={orientation}
